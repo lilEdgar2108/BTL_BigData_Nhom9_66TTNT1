@@ -1,0 +1,360 @@
+[
+ {
+  "_id": "latest_kmeans_run",
+  "updated_at": "2026-12-24T20:29:29.797973+00:00",
+  "algorithm": "Hadoop MapReduce K-Means (Java 11)",
+  "k": 4,
+  "num_records": 954,
+  "iterations_run": 20,
+  "final_sse": 47.059459,
+  "silhouette_score": 0.3391,
+  "features": [
+   "price_vnd",
+   "ram_gb",
+   "storage_gb",
+   "battery_mah",
+   "camera_mp"
+  ],
+  "hdfs_sources": {
+   "centroids": "/phone-kmeans/final_centroids.txt",
+   "history": "/phone-kmeans/history.csv",
+   "assignments": "/phone-kmeans/final_assignments/part-r-00000"
+  },
+  "history": [
+   {
+    "iteration": 1,
+    "sse": 94.75485,
+    "max_shift": 0.383682
+   },
+   {
+    "iteration": 2,
+    "sse": 52.284821,
+    "max_shift": 0.118485
+   },
+   {
+    "iteration": 3,
+    "sse": 50.09319,
+    "max_shift": 0.043256
+   },
+   {
+    "iteration": 4,
+    "sse": 49.483622,
+    "max_shift": 0.067455
+   },
+   {
+    "iteration": 5,
+    "sse": 49.204239,
+    "max_shift": 0.069218
+   },
+   {
+    "iteration": 6,
+    "sse": 48.870618,
+    "max_shift": 0.045414
+   },
+   {
+    "iteration": 7,
+    "sse": 48.685089,
+    "max_shift": 0.075106
+   },
+   {
+    "iteration": 8,
+    "sse": 48.280209,
+    "max_shift": 0.069099
+   },
+   {
+    "iteration": 9,
+    "sse": 47.958983,
+    "max_shift": 0.042392
+   },
+   {
+    "iteration": 10,
+    "sse": 47.858366,
+    "max_shift": 0.025568
+   },
+   {
+    "iteration": 11,
+    "sse": 47.810276,
+    "max_shift": 0.012719
+   },
+   {
+    "iteration": 12,
+    "sse": 47.786493,
+    "max_shift": 0.013411
+   },
+   {
+    "iteration": 13,
+    "sse": 47.749333,
+    "max_shift": 0.020986
+   },
+   {
+    "iteration": 14,
+    "sse": 47.688142,
+    "max_shift": 0.036717
+   },
+   {
+    "iteration": 15,
+    "sse": 47.485577,
+    "max_shift": 0.04473
+   },
+   {
+    "iteration": 16,
+    "sse": 47.226787,
+    "max_shift": 0.022797
+   },
+   {
+    "iteration": 17,
+    "sse": 47.116263,
+    "max_shift": 0.015396
+   },
+   {
+    "iteration": 18,
+    "sse": 47.085734,
+    "max_shift": 0.013578
+   },
+   {
+    "iteration": 19,
+    "sse": 47.064242,
+    "max_shift": 0.008173
+   },
+   {
+    "iteration": 20,
+    "sse": 47.059468,
+    "max_shift": 0.0
+   }
+  ],
+  "clusters": [
+   {
+    "cluster_id": 0,
+    "segment_name": "Phổ thông - Giá rẻ",
+    "count": 318,
+    "share_pct": 33.33,
+    "centroid_norm": {
+     "price_vnd": 0.046031,
+     "ram_gb": 0.113601,
+     "storage_gb": 0.056005,
+     "battery_mah": 0.576814,
+     "camera_mp": 0.129833
+    },
+    "centroid_original": {
+     "price_vnd": 3763103.17,
+     "ram_gb": 3.82,
+     "storage_gb": 72.45,
+     "battery_mah": 4808.32,
+     "camera_mp": 27.71
+    },
+    "stats_mongo": {
+     "avg_price_vnd": 3763112.0,
+     "min_price_vnd": 1049700,
+     "max_price_vnd": 18899700,
+     "avg_ram_gb": 3.82,
+     "avg_storage_gb": 72.45,
+     "avg_battery_mah": 4808.0,
+     "avg_camera_mp": 27.71,
+     "avg_screen_inch": 6.42
+    },
+    "top_brands": [
+     {
+      "brand": "Vivo",
+      "count": 43
+     },
+     {
+      "brand": "Xiaomi",
+      "count": 43
+     },
+     {
+      "brand": "Realme",
+      "count": 42
+     }
+    ],
+    "representative_phone": {
+     "phone_id": "SP0941",
+     "brand": "iKall",
+     "model": "iKall Z18",
+     "price_vnd": 2039700,
+     "specs": {
+      "ram_gb": 4,
+      "storage_gb": 64,
+      "battery_mah": 5000,
+      "camera_mp": 20,
+      "screen_inch": 6.82
+     },
+     "dist_to_centroid": 0.062769
+    }
+   },
+   {
+    "cluster_id": 1,
+    "segment_name": "Tầm trung - Đa năng",
+    "count": 485,
+    "share_pct": 50.84,
+    "centroid_norm": {
+     "price_vnd": 0.11642,
+     "ram_gb": 0.328351,
+     "storage_gb": 0.121715,
+     "battery_mah": 0.586788,
+     "camera_mp": 0.316095
+    },
+    "centroid_original": {
+     "price_vnd": 7912344.67,
+     "ram_gb": 7.25,
+     "storage_gb": 138.69,
+     "battery_mah": 4859.98,
+     "camera_mp": 64.59
+    },
+    "stats_mongo": {
+     "avg_price_vnd": 7912374.0,
+     "min_price_vnd": 3255000,
+     "max_price_vnd": 23997000,
+     "avg_ram_gb": 7.25,
+     "avg_storage_gb": 138.69,
+     "avg_battery_mah": 4860.0,
+     "avg_camera_mp": 64.59,
+     "avg_screen_inch": 6.59
+    },
+    "top_brands": [
+     {
+      "brand": "Xiaomi",
+      "count": 81
+     },
+     {
+      "brand": "Samsung",
+      "count": 65
+     },
+     {
+      "brand": "Realme",
+      "count": 53
+     }
+    ],
+    "representative_phone": {
+     "phone_id": "SP0078",
+     "brand": "Oppo",
+     "model": "OPPO F22 Pro",
+     "price_vnd": 8298000,
+     "specs": {
+      "ram_gb": 8,
+      "storage_gb": 128,
+      "battery_mah": 4800,
+      "camera_mp": 64,
+      "screen_inch": 6.58
+     },
+     "dist_to_centroid": 0.049742
+    }
+   },
+   {
+    "cluster_id": 2,
+    "segment_name": "Cận cao cấp - Hiệu năng cao",
+    "count": 88,
+    "share_pct": 9.22,
+    "centroid_norm": {
+     "price_vnd": 0.312496,
+     "ram_gb": 0.653409,
+     "storage_gb": 0.25974,
+     "battery_mah": 0.585599,
+     "camera_mp": 0.352359
+    },
+    "centroid_original": {
+     "price_vnd": 19470495.46,
+     "ram_gb": 12.45,
+     "storage_gb": 277.82,
+     "battery_mah": 4853.82,
+     "camera_mp": 71.77
+    },
+    "stats_mongo": {
+     "avg_price_vnd": 19470491.0,
+     "min_price_vnd": 7197000,
+     "max_price_vnd": 37497000,
+     "avg_ram_gb": 12.45,
+     "avg_storage_gb": 277.82,
+     "avg_battery_mah": 4854.0,
+     "avg_camera_mp": 71.77,
+     "avg_screen_inch": 6.77
+    },
+    "top_brands": [
+     {
+      "brand": "Vivo",
+      "count": 15
+     },
+     {
+      "brand": "Oppo",
+      "count": 12
+     },
+     {
+      "brand": "Samsung",
+      "count": 10
+     }
+    ],
+    "representative_phone": {
+     "phone_id": "SP0477",
+     "brand": "Nubia",
+     "model": "Nubia Red Magic 7S Pro",
+     "price_vnd": 18297000,
+     "specs": {
+      "ram_gb": 12,
+      "storage_gb": 256,
+      "battery_mah": 5000,
+      "camera_mp": 64,
+      "screen_inch": 6.8
+     },
+     "dist_to_centroid": 0.063304
+    }
+   },
+   {
+    "cluster_id": 3,
+    "segment_name": "Cao cấp - Flagship",
+    "count": 63,
+    "share_pct": 6.6,
+    "centroid_norm": {
+     "price_vnd": 0.533385,
+     "ram_gb": 0.34127,
+     "storage_gb": 0.28647,
+     "battery_mah": 0.428559,
+     "camera_mp": 0.169633
+    },
+    "centroid_original": {
+     "price_vnd": 32491305.61,
+     "ram_gb": 7.46,
+     "storage_gb": 304.76,
+     "battery_mah": 4040.51,
+     "camera_mp": 35.59
+    },
+    "stats_mongo": {
+     "avg_price_vnd": 32491300.0,
+     "min_price_vnd": 17399700,
+     "max_price_vnd": 59997000,
+     "avg_ram_gb": 7.46,
+     "avg_storage_gb": 304.76,
+     "avg_battery_mah": 4041.0,
+     "avg_camera_mp": 35.59,
+     "avg_screen_inch": 6.65
+    },
+    "top_brands": [
+     {
+      "brand": "Apple",
+      "count": 29
+     },
+     {
+      "brand": "Samsung",
+      "count": 15
+     },
+     {
+      "brand": "Oppo",
+      "count": 7
+     }
+    ],
+    "representative_phone": {
+     "phone_id": "SP0669",
+     "brand": "Oppo",
+     "model": "Oppo Find N 5G",
+     "price_vnd": 27674700,
+     "specs": {
+      "ram_gb": 8,
+      "storage_gb": 256,
+      "battery_mah": 4500,
+      "camera_mp": 50,
+      "screen_inch": 7.1
+     },
+     "dist_to_centroid": 0.152724
+    }
+   }
+  ]
+ }
+]

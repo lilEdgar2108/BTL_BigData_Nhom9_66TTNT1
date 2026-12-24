@@ -1,5 +1,7 @@
 # Phân cụm Điện thoại Di động — BTL Môn Quản lý Dữ liệu Lớn (Nhóm 9)
 
+> **Thành viên nhóm mới clone về?** Đọc trước file hướng dẫn chi tiết từng bước (chạy full + vibe-code giao diện Streamlit bằng Claude / Antigravity): **[`BaoCaoBTL/HUONG_DAN_THANH_VIEN_NHOM.md`](BaoCaoBTL/HUONG_DAN_THANH_VIEN_NHOM.md)**.
+
 Dự án thực hiện **phân cụm 954 mẫu điện thoại di động** thành **4 phân khúc** bằng quy trình Big Data đầy đủ **100% thuần Windows** (không dùng WSL2, không dùng Docker):
 
 **`CSV gốc (980)` → `Python làm sạch (954)` → `MongoDB` → `Min-Max Scaling & HDFS` → `Hadoop MapReduce K-Means (Java 11)` → `MongoDB` → `Biểu đồ 300 DPI & Web Streamlit`**
@@ -12,16 +14,23 @@ Dự án thực hiện **phân cụm 954 mẫu điện thoại di động** thà
 PhanCumDienThoai_BigData_BTLNhom9/
 ├── app.py                        # Web Dashboard Streamlit (4 tab tiếng Việt)
 ├── start_web.bat                 # 1 cú click mở Web Streamlit (dùng khi thuyết trình)
+├── restore_data.bat              # 1 cú click nạp snapshot MongoDB (không cần Hadoop)
 ├── run_all.bat                   # 1 cú click chạy lại toàn bộ pipeline Bước 1 -> 5
 ├── requirements.txt              # Danh sách thư viện Python cần cài
 ├── README.md                     # Tài liệu hướng dẫn sử dụng (file này)
 ├── PROJECT_CONTEXT.md            # Ghi chép kỹ thuật quá trình dựng dự án
+├── BaoCaoBTL/
+│   ├── BaoCao_BTL_Nhom09_MongoDB_KMeans.docx   # Báo cáo Word chuẩn TLU
+│   ├── HUONG_DAN_THANH_VIEN_NHOM.md            # Hướng dẫn cài đặt & vibe-code UI
+│   ├── Huong_dan_trinh_bay_DATN_TLU.docx       # Quy chuẩn trình bày TLU
+│   └── logo-small.png                          # Logo TLU dùng cho bìa báo cáo
 ├── data/
 │   ├── smartphones_raw.csv       # Dataset gốc (980 mẫu)
 │   ├── phones_normalized.txt     # 954 dòng đã chuẩn hóa Min-Max [0, 1] (đẩy lên HDFS)
 │   ├── scaler_params.json        # Thông số Min/Max dùng giải chuẩn hóa & dự đoán
 │   ├── cluster_summary.json      # Tổng hợp 4 cụm + metrics từ MongoDB
-│   └── kmeans_history.csv        # Lịch sử hội tụ SSE qua 20 vòng lặp MapReduce
+│   ├── kmeans_history.csv        # Lịch sử hội tụ SSE qua 20 vòng lặp MapReduce
+│   └── mongo_snapshot/           # Snapshot MongoDB (smartphones.json, cluster_metadata.json)
 ├── mapreduce/
 │   ├── src/kmeans/
 │   │   ├── KMeansMapper.java     # Mapper: tính khoảng cách Euclid², tăng counter SSE
@@ -34,7 +43,9 @@ PhanCumDienThoai_BigData_BTLNhom9/
 │   ├── 1_import_to_mongo.py      # Làm sạch CSV & import 954 document vào MongoDB
 │   ├── 2_mongo_to_hdfs.py        # Đọc MongoDB -> chuẩn hóa Min-Max -> đẩy lên HDFS
 │   ├── 3_hdfs_to_mongo.py        # Đọc kết quả HDFS -> cập nhật MongoDB & cluster_metadata
-│   └── 4_export_charts.py        # Xuất 5 biểu đồ PNG 300 DPI cho Báo cáo & Slide
+│   ├── 4_export_charts.py        # Xuất 5 biểu đồ PNG 300 DPI cho Báo cáo & Slide
+│   ├── 5_generate_report.py      # Script sinh lại file báo cáo Word chuẩn TLU
+│   └── mongo_snapshot.py         # Export/restore snapshot dữ liệu MongoDB
 └── charts/
     ├── 1_elbow_method.png        # Biểu đồ Elbow (K=2..8) & Silhouette Score
     ├── 2_sse_convergence.png     # Đường hội tụ SSE qua 20 vòng lặp
@@ -60,8 +71,8 @@ PhanCumDienThoai_BigData_BTLNhom9/
    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
    ```
 4. **Nạp dữ liệu vào MongoDB máy mới** (chọn 1 trong 2 cách):
-   - *Cách 1 (khuyên dùng nếu đã cài Hadoop):* chạy `run_all.bat`.
-   - *Cách 2 (chỉ có Python + MongoDB, lấy kết quả từ máy nhóm trưởng):* dùng `mongodump --db bigdata_phones --out backup_mongo` ở máy gốc và `mongorestore --db bigdata_phones backup_mongo\bigdata_phones` ở máy mới.
+   - *Cách 1 (khuyên dùng nếu chỉ làm giao diện / xem web, không cần Hadoop):* nhấp đúp **`restore_data.bat`** (nạp sẵn 954 máy đã phân cụm từ `data/mongo_snapshot/`).
+   - *Cách 2 (nếu đã cài Hadoop):* khởi động HDFS rồi chạy `run_all.bat`.
 5. **Nhấp đúp `start_web.bat`** → trình duyệt mở **`http://localhost:8501`**.
 
 ### Lộ trình B — Đầy đủ (Chạy lại toàn bộ Hadoop MapReduce từ đầu)
