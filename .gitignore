@@ -1,0 +1,14 @@
+# Python virtual environment & bytecode
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Compiled Java classes (keep mapreduce/kmeans.jar ready to run)
+mapreduce/build/
+
+# Secrets & OS junk
+.env
+.streamlit/secrets.toml
+Thumbs.db
+.DS_Store

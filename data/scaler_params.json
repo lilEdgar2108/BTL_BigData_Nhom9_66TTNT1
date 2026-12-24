@@ -1,0 +1,24 @@
+{
+  "features": [
+    "price_vnd",
+    "ram_gb",
+    "storage_gb",
+    "battery_mah",
+    "camera_mp"
+  ],
+  "min": {
+    "price_vnd": 1049700.0,
+    "ram_gb": 2.0,
+    "storage_gb": 16.0,
+    "battery_mah": 1821.0,
+    "camera_mp": 2.0
+  },
+  "max": {
+    "price_vnd": 59997000.0,
+    "ram_gb": 18.0,
+    "storage_gb": 1024.0,
+    "battery_mah": 7000.0,
+    "camera_mp": 200.0
+  },
+  "num_records": 954
+}
