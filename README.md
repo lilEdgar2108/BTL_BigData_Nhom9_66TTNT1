@@ -21,6 +21,7 @@ PhanCumDienThoai_BigData_BTLNhom9/
 ├── PROJECT_CONTEXT.md            # Ghi chép kỹ thuật quá trình dựng dự án
 ├── BaoCaoBTL/
 │   ├── BaoCao_BTL_Nhom09_MongoDB_KMeans.docx   # Báo cáo Word chuẩn TLU
+│   ├── BaoCao_Demo_Nhom09_MongoDB_Hadoop.docx  # Báo cáo demo bản in A4 thuần đen
 │   ├── HUONG_DAN_THANH_VIEN_NHOM.md            # Hướng dẫn cài đặt & vibe-code UI
 │   ├── Huong_dan_trinh_bay_DATN_TLU.docx       # Quy chuẩn trình bày TLU
 │   └── logo-small.png                          # Logo TLU dùng cho bìa báo cáo
@@ -45,6 +46,7 @@ PhanCumDienThoai_BigData_BTLNhom9/
 │   ├── 3_hdfs_to_mongo.py        # Đọc kết quả HDFS -> cập nhật MongoDB & cluster_metadata
 │   ├── 4_export_charts.py        # Xuất 5 biểu đồ PNG 300 DPI cho Báo cáo & Slide
 │   ├── 5_generate_report.py      # Script sinh lại file báo cáo Word chuẩn TLU
+│   ├── 6_generate_demo_report.py # Script sinh báo cáo demo bản in A4 thuần đen
 │   └── mongo_snapshot.py         # Export/restore snapshot dữ liệu MongoDB
 └── charts/
     ├── 1_elbow_method.png        # Biểu đồ Elbow (K=2..8) & Silhouette Score
