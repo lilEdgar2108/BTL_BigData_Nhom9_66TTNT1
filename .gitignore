@@ -12,3 +12,9 @@ mapreduce/build/
 .streamlit/secrets.toml
 Thumbs.db
 .DS_Store
+
+# Office temp/lock files
+*.~lock.*#
+~$*.docx
+~$*.xlsx
+~$*.pptx
